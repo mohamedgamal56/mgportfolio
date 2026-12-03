@@ -88,3 +88,23 @@ export async function swapSortOrder(
 
   return updated;
 }
+
+export async function persistMediaOrder(
+  changedItems: Array<{ id: string; sort_order: number }>
+): Promise<void> {
+  if (!isSupabaseConfigured() || changedItems.length === 0) return;
+  const supabase = createSupabaseBrowserClient();
+  const results = await Promise.all(
+    changedItems.map((item) =>
+      supabase
+        .from('media_items')
+        .update({ sort_order: item.sort_order })
+        .eq('id', item.id)
+    )
+  );
+  const failed = results.find((r) => r.error);
+  if (failed?.error) {
+    throw new Error(failed.error.message);
+  }
+  await revalidatePortfolio();
+}
