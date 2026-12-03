@@ -135,32 +135,36 @@ export function FolderViewClient({
 
         <div className="space-y-10">
           {groups.map((grp, idx) => {
-            const hasOnlyReels = grp.list.every((m) => m.aspect_ratio === '9:16');
-            const hasWideOrImages = grp.list.some(
+            const wideItems = grp.list.filter(
               (m) => m.aspect_ratio !== '9:16' || m.media_type !== 'youtube'
+            );
+            const reelItems = grp.list.filter(
+              (m) => m.aspect_ratio === '9:16' && m.media_type === 'youtube'
             );
 
             return (
-              <div key={`${grp.label}-${idx}`}>
+              <div key={`${grp.label}-${idx}`} className="space-y-6">
                 {grp.label !== '__default__' && (
                   <h2 className="mb-4 border-s-4 border-tealAccent ps-3 text-lg font-bold text-slate-100">
                     {grp.label}
                   </h2>
                 )}
 
-                {hasOnlyReels ? (
+                {wideItems.length > 0 && (
+                  <div className="grid items-start gap-6 md:grid-cols-2">
+                    {wideItems.map((m) => (
+                      <MediaCard key={m.id} item={m} />
+                    ))}
+                  </div>
+                )}
+
+                {reelItems.length > 0 && (
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                    {grp.list.map((m) => (
+                    {reelItems.map((m) => (
                       <MediaCard key={m.id} item={m} />
                     ))}
                   </div>
-                ) : hasWideOrImages ? (
-                  <div className="grid gap-6 md:grid-cols-2">
-                    {grp.list.map((m) => (
-                      <MediaCard key={m.id} item={m} />
-                    ))}
-                  </div>
-                ) : null}
+                )}
               </div>
             );
           })}
