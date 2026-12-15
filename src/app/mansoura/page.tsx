@@ -5,7 +5,7 @@ import { buildOgMetadata } from '@/lib/seo';
 
 const PAGE_TITLE = 'عرض خاص — المنصورة فقط | Mohamed Gamal Pro';
 const PAGE_DESCRIPTION =
-  'عرض بداية لـ 5 أماكن فقط في المنصورة: 3 فيديوهات Reels بالأفكار، والتصوير السينمائي، والإضاءة، والمونتاج بـ 1,000 جنيه فقط.';
+  'عرض الـ 5 أماكن في المنصورة: 3 فيديوهات Reels بالأفكار، والتصوير السينمائي، والإضاءة، والمونتاج بـ 1,000 جنيه.';
 
 export const metadata: Metadata = {
   title: {

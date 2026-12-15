@@ -13,7 +13,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { trackAnalyticsEvent } from '@/components/meta-pixel';
 import {
   OFFER_YOUTUBE_ID,
@@ -30,15 +30,10 @@ const SPECIALTY_OPTIONS = [
   'أخرى',
 ] as const;
 
-const TIME_SLOTS = [
-  'صباحاً (11 ص - 3 م)',
-  'مساءً (4 م - 9 م)',
-] as const;
-
 const OFFER_TERMS = [
   {
     title: 'جلسة تصوير واحدة',
-    description: 'مدة الجلسة ساعتين كحد أقصى.',
+    description: 'مدة الجلسة ساعتين.',
     icon: Clock,
     accent: 'teal' as const,
   },
@@ -61,28 +56,14 @@ const OFFER_TERMS = [
     accent: 'violet' as const,
   },
   {
-    title: 'تأكيد الميعاد والتنقلات',
+    title: 'تأكيد الميعاد والمواصلات',
     description:
-      'يتم تحويل 300 جنيه (مواصلات وتنقلات) قبل موعد التصوير، وتُخصم من إجمالي العرض (الباقي 700 جنيه عند التسليم).',
+      'يتم تحويل 300 جنيه (مصاريف مواصلات وتنقلات) قبل موعد التصوير لتأكيد الحجز، وباقي قيمة العرض (1,000 جنيه) تُدفع عند التسليم.',
     icon: ShieldCheck,
     accent: 'amber' as const,
     fullWidth: true,
   },
 ];
-
-function getLocalTodayIso(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-function formatDateForMessage(isoDate: string): string {
-  const parts = isoDate.split('-');
-  if (parts.length !== 3) return isoDate;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
-}
 
 export function MansouraOfferClient() {
   const [videoPlaying, setVideoPlaying] = useState(false);
@@ -90,45 +71,25 @@ export function MansouraOfferClient() {
 
   const [fullName, setFullName] = useState('');
   const [specialty, setSpecialty] = useState<string>(SPECIALTY_OPTIONS[0]);
-  const [todayIso, setTodayIso] = useState('');
-  const [shootDate, setShootDate] = useState('');
-  const [timeSlot, setTimeSlot] = useState<string>(TIME_SLOTS[0]);
-  const [errors, setErrors] = useState<{ fullName?: string; shootDate?: string }>({});
+  const [fullNameError, setFullNameError] = useState<string | null>(null);
   const [generatedWaUrl, setGeneratedWaUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    setTodayIso(getLocalTodayIso());
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = fullName.trim();
-    const minDate = todayIso || getLocalTodayIso();
-    const nextErrors: { fullName?: string; shootDate?: string } = {};
 
     if (trimmedName.length < 2) {
-      nextErrors.fullName = 'يرجى إدخال الاسم الكامل بشكل صحيح.';
-    }
-
-    if (!shootDate) {
-      nextErrors.shootDate = 'يرجى اختيار اليوم المناسب للتصوير.';
-    } else if (shootDate < minDate) {
-      nextErrors.shootDate = 'يرجى اختيار تاريخ من اليوم أو الأيام القادمة.';
-    }
-
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
+      setFullNameError('يرجى إدخال الاسم الكامل بشكل صحيح.');
       return;
     }
 
-    const formattedDate = formatDateForMessage(shootDate);
+    setFullNameError(null);
+
     const whatsappMessage = [
       'السلام عليكم أستاذ محمد جمال،',
-      'حابب أحجز في عرض الـ 3 ريلز بالمنصورة.',
+      'حابب أحجز مكان في عرض الـ 5 أماكن (الـ 3 ريلز في المنصورة).',
       `- الاسم: ${trimmedName}`,
       `- المجال: ${specialty}`,
-      `- الميعاد المناسب: ${formattedDate} — ${timeSlot}`,
-      'وموافق على تفاصيل وشروط العرض.',
     ].join('\n');
 
     const waUrl = buildWhatsAppUrl(whatsappMessage);
@@ -169,13 +130,13 @@ export function MansouraOfferClient() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full border border-tealAccent/30 bg-tealAccent/10 px-3 py-1 text-[11px] font-bold text-tealAccent">
+            <span className="inline-flex items-center rounded-full border border-tealAccent/30 bg-tealAccent/10 px-3 py-1.5 text-[11px] font-bold leading-snug tracking-normal text-tealAccent">
               عرض خاص — المنصورة فقط
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amberAccent/40 bg-amberAccent/15 px-3 py-1 text-[11px] font-bold text-amberAccent">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amberAccent/40 bg-amberAccent/15 px-3 py-1.5 text-[11px] font-bold leading-snug tracking-normal text-amberAccent">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amberAccent animate-pulse" />
               <span>
-                متبقي {REMAINING_SPOTS} أماكن فقط من أصل {TOTAL_SPOTS}
+                عرض الـ {TOTAL_SPOTS} أماكن — متبقي {REMAINING_SPOTS} أماكن
               </span>
             </span>
           </div>
@@ -188,14 +149,14 @@ export function MansouraOfferClient() {
           <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(32,216,189,0.16),transparent_68%)]" />
 
           <div className="relative z-10 mx-auto max-w-4xl px-4 pt-8 pb-12 text-center sm:px-6 sm:pt-12 sm:pb-16">
-            <h1 className="mx-auto max-w-3xl text-3xl font-black leading-[1.25] text-white sm:text-5xl">
+            <h1 className="mx-auto max-w-3xl text-3xl font-bold leading-[1.42] tracking-normal text-white sm:text-5xl sm:leading-[1.4]">
               محتوى فيديو احترافي يليق بمكانتك — من جوه عيادتك أو مكتبك
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">
-              عرض بداية لـ {TOTAL_SPOTS} أماكن فقط في المنصورة: 3 فيديوهات Reels بالأفكار،
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-[1.85] tracking-normal text-slate-300 sm:text-lg sm:leading-[1.85]">
+              عرض الـ {TOTAL_SPOTS} أماكن في المنصورة: 3 فيديوهات Reels بالأفكار،
               والتصوير السينمائي، والإضاءة، والمونتاج بـ{' '}
-              <span className="font-extrabold text-tealAccent">1,000 جنيه فقط</span>{' '}
+              <span className="font-bold text-tealAccent">1,000 جنيه</span>{' '}
               عشان تشوف النتيجة بعينك قبل أي باقة شهرية.
             </p>
 
@@ -260,14 +221,11 @@ export function MansouraOfferClient() {
           </div>
         </section>
 
-        {/* Clear Terms & Agreement Section */}
+        {/* Offer Details Section */}
         <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="mb-8 text-center">
-            <span className="text-[11px] font-bold text-tealAccent">
-              اتفاق واضح قبل الحجز
-            </span>
-            <h2 className="mt-1.5 text-2xl font-black text-white sm:text-3xl">
-              شروط وتفاصيل العرض بوضوح
+            <h2 className="text-2xl font-bold leading-[1.35] tracking-normal text-white sm:text-3xl">
+              تفاصيل عرض الـ 1,000 جنيه
             </h2>
           </div>
 
@@ -306,7 +264,7 @@ export function MansouraOfferClient() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-base font-extrabold text-white">
+                      <h3 className="text-base font-bold leading-snug tracking-normal text-white">
                         {term.title}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
@@ -324,10 +282,10 @@ export function MansouraOfferClient() {
         <section id="book-offer" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 sm:pb-20">
           <div className="glass-panel mx-auto max-w-2xl rounded-3xl border-tealAccent/30 p-6 sm:p-8">
             <div className="mb-6 text-center">
-              <span className="inline-flex items-center rounded-full border border-tealAccent/30 bg-tealAccent/10 px-3 py-1 text-[11px] font-bold text-tealAccent">
+              <span className="inline-flex items-center rounded-full border border-tealAccent/30 bg-tealAccent/10 px-3 py-1.5 text-[11px] font-bold leading-snug tracking-normal text-tealAccent">
                 الحجز والتأكيد عبر واتساب
               </span>
-              <h2 className="mt-2.5 text-2xl font-black text-white sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold leading-[1.35] tracking-normal text-white sm:text-3xl">
                 احجز مكانك الآن
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
@@ -354,21 +312,21 @@ export function MansouraOfferClient() {
                   value={fullName}
                   onChange={(e) => {
                     setFullName(e.target.value);
-                    if (errors.fullName) {
-                      setErrors((prev) => ({ ...prev, fullName: undefined }));
+                    if (fullNameError) {
+                      setFullNameError(null);
                     }
                   }}
                   placeholder="مثال: د. أحمد محمود / أ. كريم علي"
                   className={cn(
                     'w-full rounded-xl border bg-black/45 px-4 py-3 text-base text-white placeholder:text-slate-500 focus:outline-none sm:text-sm',
-                    errors.fullName
+                    fullNameError
                       ? 'border-red-400/70 focus:border-red-400'
                       : 'border-white/15 focus:border-tealAccent'
                   )}
                 />
-                {errors.fullName && (
+                {fullNameError && (
                   <p className="mt-1.5 text-xs font-semibold text-red-300">
-                    {errors.fullName}
+                    {fullNameError}
                   </p>
                 )}
               </div>
@@ -403,77 +361,6 @@ export function MansouraOfferClient() {
                         )}
                       >
                         {option}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Preferred Date */}
-              <div>
-                <label
-                  htmlFor="mansoura-shoot-date"
-                  className="mb-1.5 block text-xs font-bold text-slate-200"
-                >
-                  اليوم المناسب للتصوير *
-                </label>
-                <input
-                  id="mansoura-shoot-date"
-                  name="shootDate"
-                  type="date"
-                  required
-                  min={todayIso || undefined}
-                  value={shootDate}
-                  onChange={(e) => {
-                    setShootDate(e.target.value);
-                    if (errors.shootDate) {
-                      setErrors((prev) => ({ ...prev, shootDate: undefined }));
-                    }
-                  }}
-                  className={cn(
-                    'w-full rounded-xl border bg-black/45 px-4 py-3 text-base text-white [color-scheme:dark] focus:outline-none sm:text-sm',
-                    errors.shootDate
-                      ? 'border-red-400/70 focus:border-red-400'
-                      : 'border-white/15 focus:border-tealAccent'
-                  )}
-                />
-                {errors.shootDate && (
-                  <p className="mt-1.5 text-xs font-semibold text-red-300">
-                    {errors.shootDate}
-                  </p>
-                )}
-              </div>
-
-              {/* Preferred Time Period */}
-              <div>
-                <span
-                  id="mansoura-timeslot-label"
-                  className="mb-2 block text-xs font-bold text-slate-200"
-                >
-                  الفترة المناسبة *
-                </span>
-                <div
-                  role="radiogroup"
-                  aria-labelledby="mansoura-timeslot-label"
-                  className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
-                >
-                  {TIME_SLOTS.map((slot) => {
-                    const isSelected = timeSlot === slot;
-                    return (
-                      <button
-                        key={slot}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        onClick={() => setTimeSlot(slot)}
-                        className={cn(
-                          'rounded-xl border px-3.5 py-2.5 text-center text-xs font-bold transition sm:text-sm',
-                          isSelected
-                            ? 'border-tealAccent bg-tealAccent/15 text-tealAccent shadow-[0_0_18px_rgba(32,216,189,0.2)]'
-                            : 'border-white/15 bg-black/35 text-slate-300 hover:border-white/30 hover:text-white'
-                        )}
-                      >
-                        {slot}
                       </button>
                     );
                   })}
