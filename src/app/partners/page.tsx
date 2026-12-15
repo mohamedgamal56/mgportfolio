@@ -7,9 +7,9 @@ import { buildOgMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
-const PAGE_TITLE = 'B2B Production Partner — Mansoura & Delta | Mohamed Gamal Pro';
+const PAGE_TITLE = 'B2B Production Partner | Mohamed Gamal Pro';
 const PAGE_DESCRIPTION =
-  'ذراعك الإنتاجي الكامل على الأرض في المنصورة والدلتا لتحويل الـ Ad Angles إلى Ad Creatives سينمائية جاهزة للإطلاق.';
+  'الـ Media Buying الشاطر محتاج Creative يشيله — تحويل الـ Ad Angles إلى Ad Creatives سينمائية جاهزة للإطلاق.';
 
 export const metadata: Metadata = {
   title: {

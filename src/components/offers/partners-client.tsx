@@ -20,7 +20,7 @@ import { buildWhatsAppUrl } from '@/config/offers';
 import { cn, getYouTubeThumbUrl } from '@/lib/utils';
 
 const B2B_WHATSAPP_MESSAGE =
-  'السلام عليكم أستاذ محمد جمال، أنا Media Buyer وشفت صفحة الشراكة وحابب ننسق للتعاون في تصوير وإنتاج Ad Creatives لعملاء في المنصورة والدلتا.';
+  'السلام عليكم أستاذ محمد جمال، أنا Media Buyer وشفت صفحة الشراكة وحابب ننسق للتعاون في تصوير وإنتاج Ad Creatives لعملائي.';
 
 const SHOWREEL_HIGHLIGHTS = [
   'تصوير ميداني كامل',
@@ -93,7 +93,7 @@ export function PartnersClient({
             className="inline-flex items-center gap-2 rounded-full border border-violetAccent/35 bg-gradient-to-r from-tealAccent/15 to-violetAccent/15 px-3.5 py-1 font-latin text-[11px] font-bold text-slate-100"
           >
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-tealAccent" />
-            <span>B2B Production Partner — Mansoura &amp; Delta</span>
+            <span>B2B Production Partner</span>
           </span>
         </div>
       </header>
@@ -110,7 +110,7 @@ export function PartnersClient({
             </span>
 
             <h1 className="mx-auto mt-5 max-w-4xl text-3xl font-bold leading-[1.42] tracking-normal text-white sm:text-5xl sm:leading-[1.4] lg:text-6xl lg:leading-[1.35]">
-              ذراعك الإنتاجي الكامل على الأرض في المنصورة والدلتا
+              الـ Media Buying الشاطر محتاج Creative يشيله — وده دوري معاك
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-[1.85] tracking-normal text-slate-300 sm:text-lg sm:leading-[1.85]">
@@ -359,7 +359,7 @@ export function PartnersClient({
               START A PARTNERSHIP
             </span>
             <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-bold leading-[1.4] tracking-normal text-white sm:text-4xl sm:leading-[1.4]">
-              جاهز نشيل عنك ملف الـ Creatives لعملائك في الدلتا؟
+              جاهز نشيل عنك ملف الـ Creatives لعملائك؟
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
               ابعتلي تفاصيل عملائك أو الـ Angles اللي شغال عليها ونظبط جدول تصوير
@@ -391,7 +391,7 @@ export function PartnersClient({
       <footer className="border-t border-white/10 bg-[#030706]/90 py-7">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
           <p className="font-latin text-xs font-semibold text-slate-400">
-            Mohamed Gamal Pro · B2B Production Partner — Mansoura &amp; Delta
+            Mohamed Gamal Pro · B2B Production Partner
           </p>
           <p className="mt-2 font-latin text-[11px] text-slate-500">
             © {new Date().getFullYear()} Mohamed Gamal Pro. All rights reserved.
