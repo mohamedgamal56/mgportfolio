@@ -23,34 +23,38 @@ const B2B_WHATSAPP_MESSAGE =
   'السلام عليكم أستاذ محمد جمال، أنا Media Buyer وشفت صفحة الشراكة وحابب ننسق للتعاون في تصوير وإنتاج Ad Creatives لعملاء في المنصورة والدلتا.';
 
 const SHOWREEL_HIGHLIGHTS = [
-  'تصوير ميداني كامل في المنصورة والدلتا',
-  'توجيه العميل أمام الكاميرا بدون تكلف',
-  '2 Hook Variations لكل إعلان جاهز للاختبار',
-  'تسليم سريع خلال 48–72 ساعة',
+  'تصوير ميداني كامل',
+  'توجيه العميل أمام الكاميرا بسلاسة كاملة',
+  'صياغة Hook قوي يناسب الـ Ads ويجذب العميل المستهدف',
+  'تسليم سريع بما يتناسب مع المشروع',
 ];
 
 const GEAR_STANDARDS = [
   {
     category: 'الكاميرا والعدسة',
-    spec: 'Sony a7III Full-Frame Mirrorless + 50mm f/1.8 Prime Lens',
+    spec: 'Sony Full-Frame Mirrorless مع عدسة احترافية',
+    isLtr: false,
     icon: Camera,
     accent: 'text-tealAccent border-tealAccent/35 bg-tealAccent/15',
   },
   {
     category: 'الإضاءة السينمائية',
-    spec: 'Nanlite FS-200W Studio COB Monolights + Parabolic Softbox',
+    spec: 'Nanlite COB + Parabolic Softbox and more lighting tools',
+    isLtr: true,
     icon: Sun,
     accent: 'text-amberAccent border-amberAccent/35 bg-amberAccent/15',
   },
   {
     category: 'الصوت الاحترافي',
-    spec: 'Comica Vimo C Wireless Microphone System',
+    spec: 'Wireless Microphone System',
+    isLtr: true,
     icon: Mic,
     accent: 'text-violetAccent border-violetAccent/35 bg-violetAccent/15',
   },
   {
     category: 'المونتاج وتصحيح الألوان',
     spec: 'Premiere Pro, DaVinci Resolve & After Effects',
+    isLtr: true,
     icon: MonitorPlay,
     accent: 'text-tealAccent border-tealAccent/35 bg-tealAccent/15',
   },
@@ -105,11 +109,11 @@ export function PartnersClient({
               <span>شراكات إنتاج للوكالات والـ Media Buyers</span>
             </span>
 
-            <h1 className="mx-auto mt-5 max-w-4xl text-3xl font-black leading-[1.22] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mx-auto mt-5 max-w-4xl text-3xl font-bold leading-[1.42] tracking-normal text-white sm:text-5xl sm:leading-[1.4] lg:text-6xl lg:leading-[1.35]">
               ذراعك الإنتاجي الكامل على الأرض في المنصورة والدلتا
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-[1.85] tracking-normal text-slate-300 sm:text-lg sm:leading-[1.85]">
               أنت ركّز في الاستهداف والأرقام والـ Scaling، وسيبلي تحويل الـ Ad Angle
               بتاعتك لـ Ad Creatives سينمائية جاهزة للإطلاق — من أول توجيه العميل قدام
               الكاميرا لحد التسليم النهائي.
@@ -129,7 +133,7 @@ export function PartnersClient({
                 className="inline-flex items-center justify-center gap-2.5 rounded-full bg-tealAccent px-7 py-3.5 text-sm font-extrabold text-obsidian shadow-[0_0_28px_rgba(32,216,189,0.35)] transition hover:scale-[1.02] hover:brightness-110"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>تواصل للتعاون والشراكة (واتساب)</span>
+                <span>تواصل واتساب</span>
               </a>
 
               <a
@@ -204,7 +208,7 @@ export function PartnersClient({
                 <span className="font-latin text-[11px] font-bold uppercase tracking-[0.22em] text-tealAccent">
                   PROOF OF QUALITY
                 </span>
-                <h2 className="mt-2 text-2xl font-black text-white sm:text-4xl">
+                <h2 className="mt-2 text-2xl font-bold leading-[1.4] tracking-normal text-white sm:text-4xl sm:leading-[1.4]">
                   شاهد جودة التنفيذ على أرض الواقع
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -246,8 +250,8 @@ export function PartnersClient({
             <span className="font-latin text-[11px] font-bold uppercase tracking-[0.22em] text-tealAccent">
               PARTNERSHIP VALUE
             </span>
-            <h2 className="mt-2 text-2xl font-black text-white sm:text-4xl">
-              ليه الـ Media Buyers بيعتمدوا عليا في الدلتا؟
+            <h2 className="mt-2 text-2xl font-bold leading-[1.4] tracking-normal text-white sm:text-4xl sm:leading-[1.4]">
+              ليه تعتمد عليا كـ Media Buyer؟
             </h2>
           </div>
 
@@ -256,7 +260,7 @@ export function PartnersClient({
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-tealAccent/35 bg-tealAccent/15 text-tealAccent">
                 <Clapperboard className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-white">
+              <h3 className="mt-4 text-lg font-bold leading-snug tracking-normal text-white">
                 إنتاج تسليم مفتاح (Turnkey)
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
@@ -269,7 +273,7 @@ export function PartnersClient({
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violetAccent/35 bg-violetAccent/15 text-violetAccent">
                 <Layers className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-white">
+              <h3 className="mt-4 text-lg font-bold leading-snug tracking-normal text-white">
                 جاهز للـ A/B Testing
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
@@ -283,12 +287,12 @@ export function PartnersClient({
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-amberAccent/35 bg-amberAccent/15 text-amberAccent">
                 <Zap className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-lg font-extrabold text-white">
+              <h3 className="mt-4 text-lg font-bold leading-snug tracking-normal text-white">
                 سرعة تنفيذ وإنتاج بالذكاء الاصطناعي
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                تسليم خلال 48–72 ساعة، مع إمكانية دمج الـ Motion Graphics والـ AI Visuals
-                لرفع جودة الإعلان بأعلى كفاءة.
+                تسليم سريع، مع إمكانية دمج الـ Motion Graphics والـ AI Visuals لرفع جودة
+                الإعلان بأعلى كفاءة.
               </p>
             </article>
           </div>
@@ -301,8 +305,8 @@ export function PartnersClient({
               <span className="font-latin text-[11px] font-bold uppercase tracking-[0.22em] text-violetAccent">
                 PRODUCTION STANDARDS
               </span>
-              <h2 className="mt-1.5 text-2xl font-black text-white sm:text-3xl">
-                المعدات القياسية المستخدمة
+              <h2 className="mt-1.5 text-2xl font-bold leading-[1.4] tracking-normal text-white sm:text-3xl sm:leading-[1.4]">
+                المعدات المستخدمة (مع إمكانية إضافة معدات)
               </h2>
             </div>
             <p className="text-xs text-slate-400">
@@ -328,12 +332,15 @@ export function PartnersClient({
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-extrabold text-white">
+                      <h3 className="text-sm font-bold leading-snug tracking-normal text-white">
                         {gear.category}
                       </h3>
                       <p
-                        dir="ltr"
-                        className="mt-1.5 font-latin text-xs font-semibold leading-relaxed text-slate-300 sm:text-sm"
+                        dir={gear.isLtr ? 'ltr' : 'rtl'}
+                        className={cn(
+                          'mt-1.5 text-xs font-semibold leading-relaxed text-slate-300 sm:text-sm',
+                          gear.isLtr ? 'font-latin text-start' : 'font-arabic'
+                        )}
                       >
                         {gear.spec}
                       </p>
@@ -351,7 +358,7 @@ export function PartnersClient({
             <span className="inline-flex items-center rounded-full border border-tealAccent/35 bg-tealAccent/10 px-3.5 py-1 font-latin text-[11px] font-bold uppercase tracking-wider text-tealAccent">
               START A PARTNERSHIP
             </span>
-            <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-black leading-snug text-white sm:text-4xl">
+            <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-bold leading-[1.4] tracking-normal text-white sm:text-4xl sm:leading-[1.4]">
               جاهز نشيل عنك ملف الـ Creatives لعملائك في الدلتا؟
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
@@ -372,7 +379,7 @@ export function PartnersClient({
                 className="inline-flex items-center justify-center gap-2.5 rounded-full bg-tealAccent px-8 py-4 text-sm font-extrabold text-obsidian shadow-[0_0_30px_rgba(32,216,189,0.35)] transition hover:scale-[1.02] hover:brightness-110 sm:text-base"
               >
                 <MessageCircle className="h-5 w-5" />
-                <span>تواصل الآن لتنسيق الشراكة</span>
+                <span>تواصل واتساب</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
